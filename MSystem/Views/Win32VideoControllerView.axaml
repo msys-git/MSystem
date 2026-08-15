@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="using:MSystem.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
+             x:Class="MSystem.Views.Win32VideoControllerView"
+             x:DataType="viewmodels:Win32VideoControllerViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Opacity" Value="0.6" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,0,16,8" />
+        </Style>
+        <Style Selector="SelectableTextBlock.value">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Margin="12" Spacing="12">
+
+            <StackPanel Spacing="2">
+                <SelectableTextBlock Text="{Binding Name}"
+                                     FontSize="16"
+                                     FontWeight="SemiBold"
+                                     TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Status}" FontSize="12" Opacity="0.6" />
+            </StackPanel>
+
+            <Grid ColumnDefinitions="Auto,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="Description" />
+                <SelectableTextBlock Grid.Row="0" Grid.Column="1" Classes="value" Text="{Binding Description}" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="Processor" />
+                <SelectableTextBlock Grid.Row="1" Grid.Column="1" Classes="value" Text="{Binding VideoProcessor}" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Classes="label" Text="Video Memory" />
+                <SelectableTextBlock Grid.Row="2" Grid.Column="1" Classes="value" Text="{Binding AdaptedRam}" />
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Classes="label" Text="Resolution" />
+                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
+                    <SelectableTextBlock Text="{Binding CurrentHResolution}" />
+                    <TextBlock Text="x" Opacity="0.5" />
+                    <SelectableTextBlock Text="{Binding CurrentVResolution}" />
+                </StackPanel>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Classes="label" Text="Refresh Rate" />
+                <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
+                    <SelectableTextBlock Text="{Binding MinRefreshRate}" />
+                    <TextBlock Text="-" Opacity="0.5" />
+                    <SelectableTextBlock Text="{Binding MaxRefreshRate}" />
+                    <TextBlock Text="Hz" Opacity="0.5" />
+                </StackPanel>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Classes="label" Text="Driver Version" />
+                <SelectableTextBlock Grid.Row="5" Grid.Column="1" Classes="value" Text="{Binding DriverVersion}" />
+
+                <TextBlock Grid.Row="6" Grid.Column="0" Classes="label" Text="Driver Date" />
+                <SelectableTextBlock Grid.Row="6" Grid.Column="1" Classes="value" Text="{Binding DriverDate}" />
+
+                <TextBlock Grid.Row="7" Grid.Column="0" Classes="label" Text="Max. Memory" />
+                <SelectableTextBlock Grid.Row="7" Grid.Column="1" Classes="value" Text="{Binding MaxMemorySupported}" />
+
+                <TextBlock Grid.Row="8" Grid.Column="0" Classes="label" Text="Memory Type" />
+                <SelectableTextBlock Grid.Row="8" Grid.Column="1" Classes="value" Text="{Binding VideoMemoryType}" />
+
+                <TextBlock Grid.Row="9" Grid.Column="0" Classes="label" Text="Architecture" />
+                <SelectableTextBlock Grid.Row="9" Grid.Column="1" Classes="value" Text="{Binding VideoArchitecture}" />
+
+                <TextBlock Grid.Row="10" Grid.Column="0" Classes="label" Text="Video Mode" />
+                <SelectableTextBlock Grid.Row="10" Grid.Column="1" Classes="value" Text="{Binding VideoMode}" />
+
+                <TextBlock Grid.Row="11" Grid.Column="0" Classes="label" Text="Installed" />
+                <SelectableTextBlock Grid.Row="11" Grid.Column="1" Classes="value" Text="{Binding InstallDate}" />
+
+                <TextBlock Grid.Row="12" Grid.Column="0" Classes="label" Text="Device ID" />
+                <SelectableTextBlock Grid.Row="12" Grid.Column="1" Classes="value" Text="{Binding DeviceID}" />
+
+                <TextBlock Grid.Row="13" Grid.Column="0" Classes="label" Text="System" />
+                <SelectableTextBlock Grid.Row="13" Grid.Column="1" Classes="value" Text="{Binding SystemName}" />
+
+                <TextBlock Grid.Row="14" Grid.Column="0" Classes="label" Text="PNP Device ID" />
+                <SelectableTextBlock Grid.Row="14" Grid.Column="1" Classes="value" Text="{Binding PNPDeviceID}"
+                                     FontSize="11" />
+
+                <TextBlock Grid.Row="15" Grid.Column="0" Classes="label" Text="Driver Files" />
+                <SelectableTextBlock Grid.Row="15" Grid.Column="1" Classes="value"
+                                     Text="{Binding InstalledDisplayDrivers}" FontSize="11" />
+
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

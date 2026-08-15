@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="using:MSystem.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
+             x:Class="MSystem.Views.OperatingSystemView"
+             x:DataType="viewmodels:OperatingSystemViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Opacity" Value="0.6" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,0,16,8" />
+        </Style>
+        <Style Selector="SelectableTextBlock.value">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Margin="12" Spacing="12">
+
+            <StackPanel Spacing="2">
+                <SelectableTextBlock Text="{Binding ProductName}"
+                                     FontSize="16"
+                                     FontWeight="SemiBold"
+                                     TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Version}" FontSize="12" Opacity="0.6" />
+            </StackPanel>
+
+            <Grid ColumnDefinitions="Auto,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto">
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="Publisher" />
+                <SelectableTextBlock Grid.Row="0" Grid.Column="1" Classes="value" Text="{Binding Publisher}" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Text="Build" />
+                <SelectableTextBlock Grid.Row="1" Grid.Column="1" Classes="value" Text="{Binding Build}" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Classes="label" Text="Installed" />
+                <SelectableTextBlock Grid.Row="2" Grid.Column="1" Classes="value" Text="{Binding InstalledAt}" />
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Classes="label" Text="Owner" />
+                <SelectableTextBlock Grid.Row="3" Grid.Column="1" Classes="value" Text="{Binding RegisteredOwner}" />
+
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

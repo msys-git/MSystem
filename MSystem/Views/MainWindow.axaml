@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MSystem.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
+        x:Class="MSystem.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/MLogo.png"
+        Title="MSystem"
+        Width="400"
+        Height="450"
+        CanResize="False">
+
+    <TabbedPage TabPlacement="Bottom">
+
+        <ContentPage Header="System" Icon="{DynamicResource SemiIconDesktop}">
+            <ContentControl Content="{Binding OperatingSystem}" />
+        </ContentPage>
+
+        <ContentPage Header="GPU" Icon="{DynamicResource SemiIconMonitorStroked}">
+            <ContentControl Content="{Binding VideoController}" />
+        </ContentPage>
+
+    </TabbedPage>
+
+</Window>
