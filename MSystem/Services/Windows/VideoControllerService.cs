@@ -8,13 +8,13 @@ using MSystem.Models;
 
 namespace MSystem.Services.Windows;
 
-public sealed class Win32VideoControllerService : IWin32VideoControllerService
+public sealed class VideoControllerService : IVideoControllerService
 {
 
 	private const string DisplayClassKey =
 		@"SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}";
 
-	public Win32VideoControllerModel? GetVideoController()
+	public VideoControllerModel? GetVideoController()
 	{
 		try
 		{
@@ -37,13 +37,13 @@ public sealed class Win32VideoControllerService : IWin32VideoControllerService
 		return null;
 	}
 
-	private static Win32VideoControllerModel Map(
+	private static VideoControllerModel Map(
 		ManagementBaseObject o
 	)
 	{
 		string? pnpDeviceId = Str(o, "PNPDeviceID");
 
-		return new Win32VideoControllerModel(
+		return new VideoControllerModel(
 			ReadVideoMemoryBytes(pnpDeviceId) ?? U32(o, "AdapterRAM"),
 			U32(o, "CurrentHorizontalResolution"),
 			U32(o, "CurrentVerticalResolution"),

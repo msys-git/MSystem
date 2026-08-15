@@ -6,14 +6,14 @@ public class MainViewModel : ViewModelBase
 {
 	public MainViewModel(
 		IOperatingSystemService      osService,
-		IWin32VideoControllerService videoControllerService
+		IVideoControllerService videoControllerService
 	)
 	{
 		OperatingSystem = new OperatingSystemViewModel(osService);
-		VideoController = new Win32VideoControllerViewModel(videoControllerService);
+		VideoController = new VideoControllerViewModel(videoControllerService);
 	}
 
 	public OperatingSystemViewModel OperatingSystem { get; }
 
-	public Win32VideoControllerViewModel VideoController { get; }
+	public VideoControllerViewModel VideoController { get; }
 }

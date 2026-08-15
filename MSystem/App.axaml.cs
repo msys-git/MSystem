@@ -17,7 +17,7 @@ public class App : Application
 	public override void OnFrameworkInitializationCompleted()
 	{
 		var windowsOperatingSystemService = new WindowsOperatingSystemService();
-		var win32VideoControllerService   = new Win32VideoControllerService();
+		var win32VideoControllerService   = new VideoControllerService();
 
 		if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
 			desktop.MainWindow = new MainWindow

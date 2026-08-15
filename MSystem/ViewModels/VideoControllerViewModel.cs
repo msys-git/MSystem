@@ -7,11 +7,11 @@ using MSystem.Services;
 
 namespace MSystem.ViewModels;
 
-public class Win32VideoControllerViewModel(IWin32VideoControllerService service) : ViewModelBase
+public class VideoControllerViewModel(IVideoControllerService service) : ViewModelBase
 {
 	private const string Unknown = "-";
 
-	private readonly Win32VideoControllerModel? m_VideoController = service.GetVideoController();
+	private readonly VideoControllerModel? m_VideoController = service.GetVideoController();
 
 	public string AdaptedRam
 	{
