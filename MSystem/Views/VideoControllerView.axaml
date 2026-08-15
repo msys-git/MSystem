@@ -4,8 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:viewmodels="using:MSystem.ViewModels"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
-             x:Class="MSystem.Views.Win32VideoControllerView"
-             x:DataType="viewmodels:Win32VideoControllerViewModel">
+             x:Class="MSystem.Views.VideoControllerView"
+             x:DataType="viewmodels:VideoControllerViewModel">
 
     <UserControl.Styles>
         <Style Selector="TextBlock.label">
