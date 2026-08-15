@@ -72,7 +72,7 @@ A quick note on the video memory.
 [`Win32_VideoController.AdapterRAM`](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-videocontroller)
 is documented as a `uint32` mapping to the registry value `HardwareInformation.MemorySize`, so
 anything above 4 GB does not fit. The value does not wrap around, it gets capped: the 8 GB RTX 3070
-I am writing this on reports 4293918720 bytes, which is exactly 4095 MB. Modern WDDM drivers also
+I am writing this on reports 4293918720 bytes, which is exactly 4095 MiB. Modern WDDM drivers also
 write a 64 bit `HardwareInformation.qwMemorySize` next to it, and that one gives the honest
 8589934592, so MSystem reads it from the display class key first and only falls back to WMI when it
 is not there.
