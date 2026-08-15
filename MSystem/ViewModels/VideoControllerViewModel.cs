@@ -11,7 +11,7 @@ public class VideoControllerViewModel(IVideoControllerService service) : ViewMod
 {
 	private const string Unknown = "-";
 
-	private readonly VideoControllerModel? m_VideoController = service.GetVideoController();
+	private readonly VideoController? m_VideoController = service.GetVideoController();
 
 	public string AdaptedRam
 	{

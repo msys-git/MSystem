@@ -4,5 +4,5 @@ namespace MSystem.Services;
 
 public interface IVideoControllerService
 {
-	VideoControllerModel? GetVideoController();
+	VideoController? GetVideoController();
 }

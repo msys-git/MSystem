@@ -1,6 +1,6 @@
 namespace MSystem.Models;
 
-public record VideoControllerModel(
+public record VideoController(
 	long?   AdapterRamBytes,
 	uint?   CurrentHorizontalResolution,
 	uint?   CurrentVerticalResolution,

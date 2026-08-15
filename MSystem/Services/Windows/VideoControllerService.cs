@@ -14,7 +14,7 @@ public sealed class VideoControllerService : IVideoControllerService
 	private const string DisplayClassKey =
 		@"SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}";
 
-	public VideoControllerModel? GetVideoController()
+	public VideoController? GetVideoController()
 	{
 		try
 		{
@@ -37,13 +37,13 @@ public sealed class VideoControllerService : IVideoControllerService
 		return null;
 	}
 
-	private static VideoControllerModel Map(
+	private static VideoController Map(
 		ManagementBaseObject o
 	)
 	{
 		string? pnpDeviceId = Str(o, "PNPDeviceID");
 
-		return new VideoControllerModel(
+		return new VideoController(
 			ReadVideoMemoryBytes(pnpDeviceId) ?? U32(o, "AdapterRAM"),
 			U32(o, "CurrentHorizontalResolution"),
 			U32(o, "CurrentVerticalResolution"),
