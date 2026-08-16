@@ -101,17 +101,6 @@ Windows implementations live in `Services/Windows/`. Linux would get a `Services
 it, reading `/proc`, `/sys` and `lspci` instead of querying WMI. The view models and views would
 not change at all.
 
-Being honest about it, some of this still needs cleaning up before Linux support makes sense:
-
-- The two Windows implementations are named inconsistently. One is `WindowsOperatingSystemService`,
-  the other is just `VideoControllerService`, even though both sit in the same folder.
-- The services get instantiated with plain `new` in `App.axaml.cs` rather than through any kind
-  of platform check.
-- `VideoController` is platform neutral in name only. Its shape still follows WMI: fields
-  like `VideoArchitecture`, `VideoMemoryType` and `VideoMode` are raw WMI enum values typed as
-  `ushort`, and `InstalledDisplayDrivers` and `PNPDeviceID` have no meaningful equivalent on
-  Linux. Those need to become proper types before a second implementation can fill them.
-
 macOS is not on the table for now. I simply do not have the hardware to test it on.
 
 ## Under the hood
